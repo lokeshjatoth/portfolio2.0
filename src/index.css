@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 280 100% 2%;
+    --foreground: 0 0% 98%;
+    --card: 280 100% 3%;
+    --card-foreground: 0 0% 98%;
+    --popover: 280 100% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 277 96% 34%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 280 80% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 280 50% 10%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 277 96% 34%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 277 50% 20%;
+    --input: 277 50% 15%;
+    --ring: 277 96% 34%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-cyber-black text-cyber-snow font-sans antialiased;
+    background-color: #050009;
+    overflow-x: hidden;
+  }
+  
+  ::selection {
+    background-color: rgba(104, 4, 171, 0.4);
+    color: #fffafa;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-cyber-purple/20 rounded-2xl;
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-cyber-purple/50 hover:shadow-glow hover:-translate-y-1;
+  }
+  
+  .neon-button {
+    @apply relative px-8 py-3 border border-cyber-snow/30 rounded-lg font-medium text-cyber-snow 
+           transition-all duration-300 overflow-hidden;
+  }
+  
+  .neon-button::before {
+    content: '';
+    @apply absolute inset-0 bg-cyber-purple opacity-0 transition-opacity duration-300;
+  }
+  
+  .neon-button:hover::before {
+    @apply opacity-100;
+  }
+  
+  .neon-button:hover {
+    @apply border-cyber-purple shadow-glow scale-105;
+  }
+  
+  .neon-button span {
+    @apply relative z-10;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-purple via-cyber-cyan to-cyber-blue bg-clip-text text-transparent;
+  }
+  
+  .section-heading {
+    @apply font-heading text-3xl md:text-4xl lg:text-5xl font-semibold text-cyber-snow mb-4;
+  }
+  
+  .section-subheading {
+    @apply text-cyber-snow-80 text-lg md:text-xl font-light;
+  }
+  
+  .glow-border {
+    @apply border border-cyber-purple/30 shadow-[0_0_15px_rgba(104,4,171,0.3)];
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(104, 4, 171, 0.5);
+  }
+  
+  .input-cyber {
+    @apply bg-white/5 border border-cyber-purple/30 rounded-lg px-4 py-3 text-cyber-snow 
+           placeholder:text-cyber-snow/50 focus:outline-none focus:border-cyber-purple 
+           focus:shadow-glow transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050009;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6804ab;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c05cc;
+}
+
+/* Hide scrollbar for mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
